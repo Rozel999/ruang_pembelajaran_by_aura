@@ -16,4 +16,4 @@ Setelah repo dibuat dan workflow selesai:
 2. Pastikan sumber publikasi menggunakan **GitHub Actions**.
 3. Alamat situs akan muncul di bagian Pages setelah deployment berhasil.
 
-Permainan lintas perangkat memakai koneksi langsung WebRTC tanpa database. Buka situs melalui HTTPS GitHub Pages, lalu pasangkan setiap perangkat dengan bertukar kode undangan dan jawaban di panel **Ruang tim lintas perangkat**. Koneksi langsung bergantung pada kebijakan jaringan yang digunakan.
+Permainan lintas perangkat memakai PeerJS untuk membuka sambungan WebRTC. Host membuat satu ruang, lalu membagikan link khusus Tim A dan Tim B lewat WhatsApp atau fitur berbagi di HP. Tamu cukup membuka link dan menekan **Gabung**. Server PeerJS hanya membantu menemukan perangkat saat sambungan dibuat; skor dan jawaban berjalan langsung antarperangkat tanpa database. Host perlu menjaga halaman tetap terbuka. Jaringan tertentu dapat membatasi koneksi langsung.

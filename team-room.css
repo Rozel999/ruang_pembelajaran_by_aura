@@ -27,3 +27,38 @@ body.deck-mode .team-room[open]>summary{position:sticky;top:0;z-index:2;backgrou
 @media(max-width:620px){.team-room>summary{padding:14px}.room-content{padding:0 14px 14px}.room-step{grid-template-columns:22px minmax(0,1fr)}.room-action{width:100%;justify-content:center}.room-code{font-size:8px}}
 @media(max-width:620px){body.deck-mode .team-room[open]{top:72px;bottom:58px;max-height:calc(100svh - 130px)}}
 @media(max-width:620px){body.deck-mode .game-flow{gap:3px 5px;padding:5px 6px;font-size:7px;margin-bottom:5px}body.deck-mode .score-instruction{font-size:7px;margin-bottom:2px}}
+
+.room-content{display:grid;gap:12px}
+.room-explainer{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#f0f3e8;font-size:11px}
+.room-status{margin:0;padding:10px 12px;border-radius:7px;font-size:10px}
+.room-host-card,.room-guest-card{padding:14px;border:1px solid #e7e8e0;border-radius:9px;background:#fff}
+.room-card-heading{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.room-card-heading>div{display:grid;gap:3px}
+.room-card-heading strong{font:700 13px var(--display);color:#1b2d27}
+.room-card-heading small{font-size:9px;color:#7c897f}
+.room-role-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#eaf2d7;color:#54713b;font-size:14px}
+.room-role-guest{background:#eee5f1;color:#865f90}
+.room-action{min-height:42px;padding:10px 14px;border-radius:6px;font-size:11px}
+.room-host-invites[hidden],.room-link-invite[hidden],.room-manual-join[hidden]{display:none}
+.room-host-invites{margin-top:13px;padding-top:13px;border-top:1px solid #ecece5}
+.room-code-badge{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:7px;background:#f2f5e9}
+.room-code-badge span{font-size:8px;font-weight:700;letter-spacing:1px;color:#7a8870}
+.room-code-badge strong{font:800 18px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.6px;color:#21362b}
+.room-share-hint{margin:10px 0;color:#77847b;font-size:9px;line-height:1.5}
+.room-share-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.room-share{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;padding:10px;border:1px solid #dfe5d6;border-radius:6px;background:#f3f6eb;color:#405838;font-size:10px;font-weight:700;cursor:pointer}
+.room-share-b{border-color:#e9dce9;background:#f7f0f7;color:#705478}
+.room-share:hover{filter:brightness(.97);transform:translateY(-1px)}
+.room-share span{font-size:14px}
+.room-connected-count{margin:10px 0 0;color:#758177;font-size:9px}
+.room-manual-join{display:grid;gap:6px;margin-bottom:10px}
+.room-manual-join label{margin-top:4px;color:#617066;font-size:9px;font-weight:700}
+.room-id-input{width:100%;min-height:40px;padding:9px 11px;border:1px solid #e1e4da;border-radius:6px;background:#fffefa;color:#20332b;font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.5px}
+.room-id-input:focus{outline:2px solid #a7c36a;outline-offset:1px}
+.room-link-invite{margin:0 0 10px;padding:10px 12px;border-radius:7px;background:#f3edf5;color:#6f5079;font-size:11px;font-weight:700}
+.room-guest-card .room-action{width:100%}
+.room-guest-card .room-action:disabled{opacity:.65;cursor:wait}
+.room-footnote{margin:0;padding:0 2px;border:0;font-size:9px}
+.team-room.is-guest-invite .room-host-card{display:none}
+.room-client.room-team-a .arena-question-card.team-b,.room-client.room-team-b .arena-question-card.team-a{display:none!important}
+@media(max-width:540px){.room-share-buttons{grid-template-columns:1fr}.room-host-card,.room-guest-card{padding:12px}.room-code-badge strong{font-size:17px}}

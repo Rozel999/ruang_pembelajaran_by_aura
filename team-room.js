@@ -1,19 +1,42 @@
 (() => {
+  const $ = id => document.getElementById(id);
+  const gamePanel = document.querySelector('.game-panel');
+  if (!gamePanel) return;
+
   const panel = document.createElement('details');
   panel.className = 'team-room';
   panel.innerHTML = `
-    <summary><span><small>MAIN BARENG DARI PERANGKAT BERBEDA</small><strong>Ruang tim lintas perangkat</strong></span><span class="room-summary-icon">＋</span></summary>
+    <summary><span><small>MAIN DARI HP ATAU LAPTOP</small><strong>Ruang tim lintas perangkat</strong></span><span class="room-summary-icon">＋</span></summary>
     <div class="room-content">
-      <p class="room-explainer">Tanpa akun dan database. Satu perangkat menjadi host; perangkat lain menyambung langsung melalui kode. Buat satu undangan untuk setiap perangkat tamu.</p>
-      <p class="room-status" id="room-status" aria-live="polite">Belum tersambung · Skor saat ini hanya tersimpan di perangkat host.</p>
-      <div class="room-step"><span class="room-step-number">1</span><div><strong>HOST · Buat undangan</strong><p>Host membuat kode baru untuk tiap perangkat yang bergabung.</p><button class="button button-dark room-action" id="room-create-offer" type="button">Buat kode undangan</button><textarea id="room-offer-code" class="room-code" readonly aria-label="Kode undangan host" placeholder="Kode undangan akan muncul di sini"></textarea><button class="room-copy" data-copy="room-offer-code" type="button">Salin kode undangan</button></div></div>
-      <div class="room-step"><span class="room-step-number">2</span><div><strong>TAMU · Gabung ke tim</strong><p>Tempel kode undangan host di perangkat tamu. Salin kode jawaban yang dihasilkan.</p><textarea id="room-guest-offer" class="room-code" aria-label="Tempel kode undangan host" placeholder="Tempel kode undangan dari host"></textarea><button class="button button-outline room-action" id="room-join" type="button">Gabung &amp; buat kode jawaban</button><textarea id="room-guest-answer" class="room-code" readonly aria-label="Kode jawaban tamu" placeholder="Kode jawaban akan muncul di sini"></textarea><button class="room-copy" data-copy="room-guest-answer" type="button">Salin kode jawaban</button></div></div>
-      <div class="room-step"><span class="room-step-number">3</span><div><strong>HOST · Selesaikan sambungan</strong><p>Tempel kode jawaban tamu di perangkat host. Ulangi langkah ini untuk tiap perangkat tamu.</p><textarea id="room-host-answer" class="room-code" aria-label="Tempel kode jawaban tamu" placeholder="Tempel kode jawaban dari tamu"></textarea><button class="button button-outline room-action" id="room-accept-answer" type="button">Sambungkan perangkat</button></div></div>
-      <p class="room-footnote">Skor, ronde, dan timer disiarkan oleh host setelah tersambung. Buka situs melalui GitHub Pages HTTPS, bukan file lokal. Koneksi berakhir jika halaman ditutup atau dimuat ulang. Jaringan tertentu dapat membatasi koneksi langsung; GitHub Pages tidak menyediakan relay server.</p>
+      <p class="room-explainer">Host buat ruang sekali, lalu bagikan link tim lewat WhatsApp. Tamu tinggal membuka link dan menekan Gabung.</p>
+      <p class="room-status" id="room-status" aria-live="polite">Belum ada ruang. Buat ruang untuk mulai.</p>
+      <section class="room-host-card" aria-labelledby="room-host-title">
+        <div class="room-card-heading"><span class="room-role-icon">★</span><div><strong id="room-host-title">Jadi host</strong><small>Host mengatur timer dan ronde.</small></div></div>
+        <button class="button button-dark room-action" id="room-create" type="button">Buat ruang permainan</button>
+        <div id="room-host-invites" class="room-host-invites" hidden>
+          <div class="room-code-badge"><span>KODE RUANG</span><strong id="room-id-display"></strong></div>
+          <p class="room-share-hint">Pilih tim, lalu kirim link melalui WhatsApp atau aplikasi lain.</p>
+          <div class="room-share-buttons">
+            <button type="button" class="room-share room-share-a" data-share-team="a">Bagikan link Tim A <span>↗</span></button>
+            <button type="button" class="room-share room-share-b" data-share-team="b">Bagikan link Tim B <span>↗</span></button>
+          </div>
+          <p class="room-connected-count" id="room-connected-count">Belum ada tamu tersambung.</p>
+        </div>
+      </section>
+      <section class="room-guest-card" aria-labelledby="room-guest-title">
+        <div class="room-card-heading"><span class="room-role-icon room-role-guest">↘</span><div><strong id="room-guest-title">Gabung sebagai tamu</strong><small>Buka link host, lalu masuk ke permainan.</small></div></div>
+        <div id="room-link-invite" class="room-link-invite" hidden></div>
+        <div id="room-manual-join" class="room-manual-join">
+          <label for="room-id-input">Kode ruang host</label>
+          <input id="room-id-input" class="room-id-input" type="text" maxlength="11" autocomplete="off" autocapitalize="characters" placeholder="Contoh: RB-7K2M9P4Q">
+          <label for="room-team-select">Pilih tim</label>
+          <select id="room-team-select" class="room-id-input"><option value="a">Tim A</option><option value="b">Tim B</option></select>
+        </div>
+        <button class="button button-outline room-action" id="room-join" type="button">Gabung ke permainan</button>
+      </section>
+      <p class="room-footnote">Skor dan jawaban dikirim langsung antarperangkat. Server gratis hanya membantu membuka sambungan; tidak menyimpan skor atau akun. Host harus membiarkan halaman tetap terbuka.</p>
     </div>`;
-  const gamePanel = document.querySelector('.game-panel');
-  gamePanel?.prepend(panel);
-  if (!gamePanel) return;
+  gamePanel.prepend(panel);
 
   const flow = document.createElement('p');
   flow.className = 'game-flow';
@@ -24,48 +47,78 @@
   scoringHint.textContent = 'Setelah tim menjawab: pilih +10 bila benar, atau Lewati bila belum tepat. Satu klik mencatat satu ronde.';
   document.querySelector('.scoreboard-title')?.insertAdjacentElement('afterend', scoringHint);
 
-  const $ = id => document.getElementById(id);
   const status = $('room-status');
   const peers = new Set();
-  let pendingHostPeer = null;
+  let hostPeer = null;
+  let guestPeer = null;
+  let roomId = '';
   let isGuest = false;
+  let guestTeam = '';
 
-  function encode(value) {
-    return btoa(unescape(encodeURIComponent(JSON.stringify(value)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-  }
-  function decode(value) {
-    const base64 = value.trim().replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(decodeURIComponent(escape(atob(base64 + '='.repeat((4 - base64.length % 4) % 4)))));
-  }
-  function waitForIce(peer) {
-    if (peer.iceGatheringState === 'complete') return Promise.resolve();
-    return new Promise(resolve => {
-      const timeout = setTimeout(resolve, 25000);
-      peer.addEventListener('icegatheringstatechange', () => {
-        if (peer.iceGatheringState === 'complete') { clearTimeout(timeout); resolve(); }
-      }, { once: false });
-    });
-  }
-  function makePeer() {
-    return new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] });
-  }
   function showStatus(message) { status.textContent = message; }
+  function safeRoomId(value) { return /^RB-[A-HJ-NP-Z2-9]{8}$/i.test(value || ''); }
+  function makeRoomId() {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return `RB-${[...bytes].map(byte => alphabet[byte % alphabet.length]).join('')}`;
+  }
+  function makeInviteUrl(team) {
+    const invite = new URL(location.href);
+    invite.searchParams.set('room', roomId);
+    invite.searchParams.set('team', team);
+    invite.hash = 'game';
+    return invite.href;
+  }
+  function openGuestLink() {
+    const params = new URLSearchParams(location.search);
+    const linkedRoom = (params.get('room') || '').toUpperCase();
+    const linkedTeam = (params.get('team') || '').toLowerCase();
+    if (!safeRoomId(linkedRoom) || !['a', 'b'].includes(linkedTeam)) return;
+    $('room-id-input').value = linkedRoom;
+    $('room-team-select').value = linkedTeam;
+    $('room-manual-join').hidden = true;
+    $('room-link-invite').hidden = false;
+    $('room-link-invite').textContent = `Kamu diundang ke Tim ${linkedTeam.toUpperCase()}`;
+    $('room-join').textContent = `Gabung Tim ${linkedTeam.toUpperCase()}`;
+    panel.classList.add('is-guest-invite');
+    panel.open = true;
+    showStatus('Link undangan siap. Tekan tombol gabung di bawah.');
+  }
+  function peerOptions() {
+    return { debug: 0, config: { iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' }
+    ] } };
+  }
+  function parseMessage(value) {
+    if (typeof value === 'string') return JSON.parse(value);
+    return value;
+  }
   function snapshot() {
-    return { type: 'state', a: { score: Number($('team-a-score').textContent), rounds: Number.parseInt($('round-a-label').textContent, 10) || 0 }, b: { score: Number($('team-b-score').textContent), rounds: Number.parseInt($('round-b-label').textContent, 10) || 0 }, time: Number($('timer-display').textContent.split(':')[0]) * 60 + Number($('timer-display').textContent.split(':')[1]), running: window.getTimerRunning?.() || false, ended: window.getGameEnded?.() || false, result: $('game-result').textContent, quiz: window.getArenaState?.() || null };
+    const timeParts = $('timer-display').textContent.split(':').map(Number);
+    return {
+      type: 'state',
+      a: { score: Number($('team-a-score').textContent), rounds: Number.parseInt($('round-a-label').textContent, 10) || 0 },
+      b: { score: Number($('team-b-score').textContent), rounds: Number.parseInt($('round-b-label').textContent, 10) || 0 },
+      time: (timeParts[0] || 0) * 60 + (timeParts[1] || 0),
+      running: window.getTimerRunning?.() || false,
+      ended: window.getGameEnded?.() || false,
+      result: $('game-result').textContent,
+      quiz: window.getArenaState?.() || null
+    };
   }
-  function sendToAll(message) {
+  function sendToGuests(message) {
     const payload = JSON.stringify(message);
-    peers.forEach(peer => { if (peer.readyState === 'open') peer.send(payload); });
+    peers.forEach(connection => { if (connection.open) connection.send(payload); });
   }
-  window.publishTeamState = () => {
-    if (!isGuest) sendToAll(snapshot());
-  };
+  window.publishTeamState = () => { if (!isGuest) sendToGuests(snapshot()); };
+
   function applyState(data) {
     if (!data || data.type !== 'state') return;
     ['a', 'b'].forEach(team => {
       if (!data[team]) return;
-      document.getElementById(`team-${team}-score`).textContent = String(data[team].score).padStart(2, '0');
-      document.getElementById(`round-${team}-label`).textContent = `${data[team].rounds} / 5 ronde`;
+      $(`team-${team}-score`).textContent = String(data[team].score).padStart(2, '0');
+      $(`round-${team}-label`).textContent = `${data[team].rounds} / 5 ronde`;
       document.querySelectorAll(`[data-team="${team}"]`).forEach(button => { button.disabled = data[team].rounds >= 5 || data.ended; });
     });
     const seconds = Math.max(0, data.time || 0);
@@ -75,128 +128,169 @@
     $('timer-start').disabled = Boolean(data.ended);
     $('game-result').textContent = data.result || '';
     document.body.classList.toggle('room-client', isGuest);
+    document.body.classList.toggle('room-team-a', guestTeam === 'a');
+    document.body.classList.toggle('room-team-b', guestTeam === 'b');
     window.remoteArenaTimerRunning = Boolean(data.running);
     window.remoteArenaGameEnded = Boolean(data.ended);
     window.receiveArenaState?.(data.quiz);
   }
-  function setUpHostChannel(channel, peer) {
-    peers.add(channel);
-    channel.addEventListener('open', () => {
-      showStatus(`${peers.size} perangkat tamu tersambung · skor dan timer tersinkron.`);
-      channel.send(JSON.stringify(snapshot()));
+  function updateConnectedCount() {
+    const open = [...peers].filter(connection => connection.open);
+    const aCount = open.filter(connection => connection.metadata?.team === 'a').length;
+    const bCount = open.filter(connection => connection.metadata?.team === 'b').length;
+    $('room-connected-count').textContent = `Tim A: ${aCount} tersambung · Tim B: ${bCount} tersambung`;
+    showStatus(open.length ? `${open.length} perangkat tersambung · permainan tersinkron.` : 'Ruang siap. Bagikan link ke pemain.');
+  }
+  function handleGuestRequest(connection, data) {
+    const assignedTeam = connection.metadata?.team;
+    if (!data || !['a', 'b'].includes(assignedTeam)) return;
+    if (data.type === 'score-request' && data.team === assignedTeam && ['a', 'b'].includes(data.team)) {
+      document.querySelector(`[data-team="${assignedTeam}"][data-correct="${data.correct ? 'true' : 'false'}"]`)?.click();
+    }
+    if (data.type === 'timer-request' && ['toggle', 'reset'].includes(data.action)) $(data.action === 'reset' ? 'timer-reset' : 'timer-start').click();
+    if (data.type === 'arena-answer' && data.team === assignedTeam) window.acceptArenaAnswer?.(data.team, data.round, data.choice);
+    if (data.type === 'arena-next' && assignedTeam === 'a') window.advanceArenaRound?.();
+  }
+  function attachHostConnection(connection) {
+    if (!['a', 'b'].includes(connection.metadata?.team)) { connection.close(); return; }
+    peers.add(connection);
+    connection.on('open', () => {
+      connection.send(JSON.stringify(snapshot()));
+      updateConnectedCount();
     });
-    channel.addEventListener('close', () => { peers.delete(channel); showStatus(`${peers.size} perangkat tamu tersambung.`); });
-    channel.addEventListener('message', event => {
+    connection.on('data', message => {
+      try { handleGuestRequest(connection, parseMessage(message)); }
+      catch { showStatus('Pesan game tidak terbaca. Sambungkan ulang perangkat.'); }
+    });
+    connection.on('close', () => { peers.delete(connection); updateConnectedCount(); });
+    connection.on('error', () => showStatus('Sambungan tamu terputus. Coba buka link undangan lagi.'));
+  }
+  async function shareTeamLink(team) {
+    if (!hostPeer || !roomId) { showStatus('Buat ruang dulu sebelum membagikan link.'); return; }
+    const url = makeInviteUrl(team);
+    const teamLabel = `Tim ${team.toUpperCase()}`;
+    if (navigator.share) {
       try {
-        const data = JSON.parse(event.data);
-        if (data.type === 'score-request' && ['a', 'b'].includes(data.team)) {
-          const selector = `[data-team="${data.team}"][data-correct="${data.correct ? 'true' : 'false'}"]`;
-          document.querySelector(selector)?.click();
-        }
-        if (data.type === 'timer-request' && ['toggle', 'reset'].includes(data.action)) $(data.action === 'reset' ? 'timer-reset' : 'timer-start').click();
-        if (data.type === 'arena-answer') window.acceptArenaAnswer?.(data.team, data.round, data.choice);
-        if (data.type === 'arena-next') window.advanceArenaRound?.();
-      } catch { /* Ignore malformed messages from a disconnected peer. */ }
-    });
-    peer.addEventListener('connectionstatechange', () => {
-      if (peer.connectionState === 'failed') showStatus('Koneksi gagal. Coba buat undangan baru atau gunakan jaringan lain.');
-    });
+        await navigator.share({ title: 'Gabung Game Ruang Belajar', text: `Undangan ${teamLabel} · Kode ${roomId}`, url });
+        showStatus(`Link ${teamLabel} sudah dibagikan.`);
+        return;
+      } catch (error) { if (error.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showStatus(`Link ${teamLabel} tersalin. Tempel ke WhatsApp untuk dibagikan.`);
+    } catch {
+      window.prompt(`Salin link ${teamLabel} ini:`, url);
+      showStatus(`Salin link ${teamLabel}, lalu kirim ke tamu.`);
+    }
   }
 
-  $('room-create-offer').addEventListener('click', async () => {
-    try {
-      if (!window.RTCPeerConnection) throw new Error('WebRTC tidak tersedia di browser ini.');
-      if (pendingHostPeer) pendingHostPeer.close();
-      const peer = makePeer();
-      pendingHostPeer = peer;
-      const channel = peer.createDataChannel('ruang-belajar-score');
-      setUpHostChannel(channel, peer);
-      await peer.setLocalDescription(await peer.createOffer());
-      showStatus('Menyiapkan kode undangan…');
-      await waitForIce(peer);
-      $('room-offer-code').value = encode(peer.localDescription);
-      showStatus('Kode undangan siap. Salin dan kirim ke perangkat tamu.');
-    } catch (error) { showStatus(error.message || 'Undangan gagal dibuat.'); }
+  $('room-create').addEventListener('click', () => {
+    if (!window.Peer) { showStatus('Layanan sambungan belum termuat. Muat ulang halaman dan coba lagi.'); return; }
+    if (hostPeer && !hostPeer.destroyed) { showStatus(`Ruang ${roomId} masih aktif. Bagikan link Tim A atau Tim B.`); return; }
+    roomId = makeRoomId();
+    showStatus('Membuka ruang permainan…');
+    const peer = new Peer(roomId, peerOptions());
+    hostPeer = peer;
+    peer.on('open', activeId => {
+      roomId = activeId.toUpperCase();
+      $('room-id-display').textContent = roomId;
+      $('room-host-invites').hidden = false;
+      $('room-create').textContent = 'Ruang siap ✓';
+      $('room-create').disabled = true;
+      showStatus('Ruang siap. Bagikan link Tim A dan Tim B kepada pemain.');
+    });
+    peer.on('connection', attachHostConnection);
+    peer.on('error', error => {
+      if (error.type === 'unavailable-id') {
+        roomId = makeRoomId();
+        peer.destroy();
+        hostPeer = null;
+        $('room-create').click();
+      } else showStatus('Ruang belum terbuka. Periksa internet, lalu muat ulang halaman.');
+    });
+    peer.on('disconnected', () => showStatus('Sambungan ruang terputus. Coba muat ulang halaman.'));
   });
 
-  $('room-join').addEventListener('click', async () => {
-    try {
-      const offer = decode($('room-guest-offer').value);
-      const peer = makePeer();
-      isGuest = true;
-      peer.addEventListener('datachannel', event => {
-        const channel = event.channel;
-        peers.add(channel);
-        channel.addEventListener('open', () => { document.body.classList.add('room-client'); showStatus('Terhubung ke host · skor dan timer tersinkron.'); });
-        channel.addEventListener('close', () => { peers.delete(channel); document.body.classList.remove('room-client'); showStatus('Sambungan ke host terputus.'); });
-        channel.addEventListener('message', message => { try { applyState(JSON.parse(message.data)); } catch { /* Ignore incomplete state. */ } });
+  $('room-join').addEventListener('click', () => {
+    if (!window.Peer) { showStatus('Layanan sambungan belum termuat. Muat ulang halaman dan coba lagi.'); return; }
+    const targetId = $('room-id-input').value.trim().toUpperCase();
+    const team = $('room-team-select').value;
+    if (!safeRoomId(targetId)) { showStatus('Kode ruang belum benar. Buka link undangan host atau periksa kodenya.'); $('room-id-input').focus(); return; }
+    if (guestPeer && !guestPeer.destroyed) guestPeer.destroy();
+    isGuest = true;
+    guestTeam = team;
+    $('room-join').disabled = true;
+    showStatus(`Mencari ruang ${targetId}…`);
+    const peer = new Peer(undefined, peerOptions());
+    guestPeer = peer;
+    peer.on('open', () => {
+      const connection = peer.connect(targetId, { reliable: true, metadata: { team } });
+      peers.add(connection);
+      connection.on('open', () => {
+        document.body.classList.add('room-client', `room-team-${team}`);
+        $('room-join').textContent = `Terhubung · Tim ${team.toUpperCase()}`;
+        showStatus(`Berhasil masuk sebagai Tim ${team.toUpperCase()}!`);
       });
-      await peer.setRemoteDescription(offer);
-      await peer.setLocalDescription(await peer.createAnswer());
-      showStatus('Menyiapkan kode jawaban…');
-      await waitForIce(peer);
-      $('room-guest-answer').value = encode(peer.localDescription);
-      showStatus('Kode jawaban siap. Kirim kembali ke host untuk menyelesaikan sambungan.');
-    } catch (error) { showStatus(error.message || 'Kode undangan tidak valid.'); }
-  });
-
-  $('room-accept-answer').addEventListener('click', async () => {
-    try {
-      if (!pendingHostPeer) throw new Error('Buat kode undangan host terlebih dahulu.');
-      const peer = pendingHostPeer;
-      await peer.setRemoteDescription(decode($('room-host-answer').value));
-      showStatus('Jawaban diterima. Menunggu perangkat tersambung…');
-      peer.addEventListener('connectionstatechange', () => {
-        if (peer.connectionState === 'connected') showStatus(`${peers.size} perangkat tamu tersambung · skor dan timer tersinkron.`);
-        if (peer.connectionState === 'failed') showStatus('Koneksi gagal. Jaringan ini mungkin tidak mengizinkan koneksi langsung.');
+      connection.on('data', message => {
+        try { applyState(parseMessage(message)); }
+        catch { showStatus('Data game tidak terbaca. Minta host kirim ulang link.'); }
       });
-      pendingHostPeer = null;
-    } catch (error) { showStatus(error.message || 'Kode jawaban tidak valid.'); }
+      connection.on('close', () => {
+        peers.delete(connection);
+        document.body.classList.remove('room-client', 'room-team-a', 'room-team-b');
+        $('room-join').disabled = false;
+        $('room-join').textContent = 'Gabung ke permainan';
+        showStatus('Koneksi ditutup. Buka lagi link undangan untuk bergabung.');
+      });
+      connection.on('error', () => {
+        $('room-join').disabled = false;
+        showStatus('Tidak bisa tersambung. Pastikan host masih membuka game dan cobalah lagi.');
+      });
+    });
+    peer.on('error', error => {
+      $('room-join').disabled = false;
+      if (error.type === 'peer-unavailable') showStatus('Ruang host tidak ditemukan. Minta host buat ruang baru dan kirim link lagi.');
+      else showStatus('Koneksi gagal. Pastikan internet aktif pada kedua perangkat.');
+    });
   });
 
-  panel.addEventListener('click', async event => {
-    const button = event.target.closest('[data-copy]');
-    if (!button) return;
-    const field = $(button.dataset.copy);
-    if (!field.value) { showStatus('Buat kode terlebih dahulu, lalu salin.'); return; }
-    try {
-      await navigator.clipboard.writeText(field.value);
-      showStatus('Kode tersalin. Kirim melalui pesan atau tampilkan sebagai teks ke perangkat lain.');
-    } catch {
-      field.focus(); field.select(); document.execCommand('copy');
-      showStatus('Kode dipilih. Salin lalu kirim ke perangkat lain.');
-    }
+  panel.addEventListener('click', event => {
+    const shareButton = event.target.closest('[data-share-team]');
+    if (shareButton) shareTeamLink(shareButton.dataset.shareTeam);
   });
 
   document.addEventListener('click', event => {
     if (!isGuest || !document.body.classList.contains('room-client')) return;
+    const channel = [...peers].find(connection => connection.open);
+    if (!channel) return;
     const arenaChoice = event.target.closest('[data-arena-team][data-arena-choice]');
     if (arenaChoice) {
       event.preventDefault(); event.stopImmediatePropagation();
-      const channel = [...peers].find(item => item.readyState === 'open');
-      const request = { type: 'arena-answer', team: arenaChoice.dataset.arenaTeam, round: Number(arenaChoice.dataset.arenaRound), choice: Number(arenaChoice.dataset.arenaChoice) };
-      channel?.send(JSON.stringify(request));
+      if (arenaChoice.dataset.arenaTeam !== guestTeam) return;
+      const request = { type: 'arena-answer', team: guestTeam, round: Number(arenaChoice.dataset.arenaRound), choice: Number(arenaChoice.dataset.arenaChoice) };
+      channel.send(JSON.stringify(request));
       window.markArenaPending?.(request.team, request.round, request.choice);
       return;
     }
     if (event.target.closest('#arena-next-round')) {
       event.preventDefault(); event.stopImmediatePropagation();
-      [...peers].find(item => item.readyState === 'open')?.send(JSON.stringify({ type: 'arena-next' }));
+      if (guestTeam === 'a') channel.send(JSON.stringify({ type: 'arena-next' }));
       return;
     }
     const scoreButton = event.target.closest('.score-actions button');
     if (scoreButton) {
       event.preventDefault(); event.stopImmediatePropagation();
-      const channel = [...peers].find(item => item.readyState === 'open');
-      channel?.send(JSON.stringify({ type: 'score-request', team: scoreButton.dataset.team, correct: scoreButton.dataset.correct === 'true' }));
+      if (scoreButton.dataset.team === guestTeam) channel.send(JSON.stringify({ type: 'score-request', team: guestTeam, correct: scoreButton.dataset.correct === 'true' }));
       return;
     }
-    if (event.target.closest('#score-reset')) { event.preventDefault(); event.stopImmediatePropagation(); }
+    if (event.target.closest('#score-reset')) { event.preventDefault(); event.stopImmediatePropagation(); return; }
     const timerButton = event.target.closest('#timer-start, #timer-reset');
     if (timerButton) {
       event.preventDefault(); event.stopImmediatePropagation();
-      const channel = [...peers].find(item => item.readyState === 'open');
-      channel?.send(JSON.stringify({ type: 'timer-request', action: timerButton.id === 'timer-reset' ? 'reset' : 'toggle' }));
+      channel.send(JSON.stringify({ type: 'timer-request', action: timerButton.id === 'timer-reset' ? 'reset' : 'toggle' }));
     }
   }, true);
+
+  openGuestLink();
 })();
