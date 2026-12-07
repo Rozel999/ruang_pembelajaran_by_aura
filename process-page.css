@@ -1,0 +1,11 @@
+body.deck-mode main>section.deck-active.process-page{display:grid;place-items:center;padding:35px 22px 58px;background:#e9eddf}
+body.deck-mode .process-page .process-card{width:min(100%,1000px);margin:0 auto;padding:28px;background:#fffefa;border:1px solid #e1e5da;border-radius:10px;box-shadow:0 15px 45px #192b260b}
+body.deck-mode .process-page .process-heading h3{font-size:clamp(21px,3vw,31px);margin:9px 0 6px}
+body.deck-mode .process-page .process-heading>p{font-size:12px}
+body.deck-mode .process-page .process-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+body.deck-mode .process-page .process-step{min-height:160px;padding:17px 15px;border-radius:6px}
+body.deck-mode .process-page .process-step strong{font-size:12px}
+body.deck-mode .process-page .process-step p{font-size:10px;line-height:1.65}
+body.deck-mode .process-page .process-footnote{font-size:10px;margin-top:16px;padding-top:13px}
+@media(max-width:850px){body.deck-mode .process-page .process-steps{grid-template-columns:repeat(2,minmax(0,1fr))}body.deck-mode .process-page .process-step{min-height:125px}}
+@media(max-width:620px){body.deck-mode main>section.deck-active.process-page{padding:18px 13px 54px}body.deck-mode .process-page .process-card{padding:16px}body.deck-mode .process-page .process-heading h3{font-size:20px}body.deck-mode .process-page .process-heading>p{font-size:9px}body.deck-mode .process-page .process-steps{gap:7px;margin-top:13px}body.deck-mode .process-page .process-step{min-height:120px;padding:10px}body.deck-mode .process-page .process-step strong{font-size:10px}body.deck-mode .process-page .process-step p{font-size:8px}body.deck-mode .process-page .process-footnote{font-size:8px}}

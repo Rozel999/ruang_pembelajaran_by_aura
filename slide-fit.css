@@ -1,0 +1,6 @@
+/* Keep each anatomy slide compact enough to show the diagram and organ notes together. */
+body.deck-mode .materials .diagram-frame{height:clamp(145px,24svh,218px);aspect-ratio:auto}
+body.deck-mode .materials .diagram-frame .anatomy-image{object-fit:contain}
+@media(max-width:850px){body.deck-mode .materials .diagram-frame{height:clamp(125px,22svh,180px)}}
+@media(max-width:620px){body.deck-mode .materials .diagram-frame{height:clamp(88px,17svh,122px)}}
+@media(max-height:650px){body.deck-mode .materials .diagram-frame{height:clamp(90px,20svh,145px)}body.deck-mode .materials .organ-list span{font-size:7px}}

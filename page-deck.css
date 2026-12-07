@@ -1,0 +1,74 @@
+/* Click-controlled presentation. No page scrolling: long lessons are split into slides. */
+html,body{width:100%;height:100%;overflow:hidden}
+body.deck-mode .topbar{position:relative;z-index:5;height:76px;background:var(--paper)}
+body.deck-mode main{height:calc(100svh - 76px);overflow:hidden;overscroll-behavior:none}
+body.deck-mode main>section:not(.deck-active){display:none!important}
+body.deck-mode main>section.deck-active{display:block;height:100%;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#bdc9ae transparent;scroll-snap-align:none;padding:24px 22px 58px}
+@keyframes click-page-in{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+body.deck-mode main>section.deck-active.page-entered{animation:click-page-in .28s ease-out both}
+body.deck-mode main>section.deck-active.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding:24px 22px 54px}
+body.deck-mode main>section.deck-active.intro-band{display:grid;align-content:center}
+body.deck-mode main>section.deck-active.closing{display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.deck-mode .footer{display:none}
+body.deck-mode .section-wrap{width:100%;max-width:1144px;height:100%;margin:0 auto;padding:0}
+body.deck-mode .section-heading{margin-bottom:13px}
+body.deck-mode .section-heading h2{font-size:clamp(25px,3vw,36px)}
+body.deck-mode .objectives.deck-active{padding-top:26px;padding-bottom:55px}
+body.deck-mode .objective-card{min-height:0;padding:18px}
+body.deck-mode .intro-band{padding-left:max(calc((100vw - 990px)/2),8vw);padding-right:max(calc((100vw - 990px)/2),8vw)}
+body.deck-mode .materials.deck-active{padding:18px 22px 58px}
+body.deck-mode .materials .section-heading{margin-bottom:9px}
+body.deck-mode .material-grid{display:block}
+body.deck-mode .material-card{padding:13px 16px}
+body.deck-mode .material-card.deck-card-hidden,.deck-content-hidden{display:none!important}
+body.deck-mode .materials .diagram-frame{height:auto;aspect-ratio:2.5;overflow:hidden}
+body.deck-mode .materials .diagram-frame .anatomy-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;background:#fff}
+body.deck-mode .materials .organ-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:7px}
+body.deck-mode .materials .organ-list>div{padding:5px 0}
+body.deck-mode .materials .organ-list strong{font-size:9px}
+body.deck-mode .materials .organ-list span{font-size:8px;line-height:1.4}
+body.deck-mode .process-card{margin-top:0;padding:16px}
+body.deck-mode .process-heading h3{font-size:19px}
+body.deck-mode .process-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}
+body.deck-mode .process-step{min-height:115px;padding:12px}
+body.deck-mode .process-step p{font-size:8px}
+body.deck-mode .process-footnote{margin-top:9px;padding-top:8px;font-size:9px}
+body.deck-mode .quiz-section{padding:22px 0 58px}
+body.deck-mode .quiz-section>.section-wrap{padding:0 22px}
+body.deck-mode .quiz-layout{grid-template-columns:180px minmax(0,1fr);gap:12px}
+body.deck-mode .quiz-progress,body.deck-mode .quiz-card{min-height:0;padding:18px}
+body.deck-mode .quiz-card h3{margin:12px 0 3px;font-size:18px}
+body.deck-mode .answer-option{min-height:38px;padding:7px 10px}
+body.deck-mode .group-section.deck-active{padding-top:24px;padding-bottom:58px}
+body.deck-mode .group-card{min-height:0;padding:16px}
+body.deck-mode .group-card h3{margin-top:22px;font-size:14px}
+body.deck-mode .game-section{padding:20px 0 58px}
+body.deck-mode .game-section>.section-wrap{padding:0 22px}
+body.deck-mode .game-layout{display:block}
+body.deck-mode .rules-card{padding:14px 17px}
+body.deck-mode .rules-card h3{margin:6px 0 9px;font-size:19px}
+body.deck-mode .rules-list{column-gap:14px}
+body.deck-mode .rules-list li{padding:5px 0;gap:7px}
+body.deck-mode .rules-list li p{font-size:8px;line-height:1.4}
+body.deck-mode .rules-list li small{font-size:7px;line-height:1.35}
+body.deck-mode .game-panel{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"room room" "timer score";align-items:start;gap:9px}
+body.deck-mode .team-room{grid-area:room}
+body.deck-mode .timer-card{grid-area:timer;padding:15px}
+body.deck-mode .scoreboard-card{grid-area:score;padding:15px}
+body.deck-mode .timer-display{font-size:42px}
+body.deck-mode .team-score-row{padding:8px 0}
+body.deck-mode .scoreboard-title h3{font-size:14px;margin-bottom:5px}
+body.deck-mode .game-result{font-size:9px}
+body.deck-mode .reflection-section.deck-active{padding-top:28px;padding-bottom:58px}
+body.deck-mode .closing{padding:28px 20px 58px}
+.page-controls{position:fixed;right:22px;bottom:15px;z-index:20;display:flex;align-items:center;gap:10px;padding:7px 9px;border:1px solid #dfe3d8;border-radius:40px;background:#fffefaea;box-shadow:0 7px 26px #192b2612;backdrop-filter:blur(10px)}
+.page-button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--ink);color:white;font-size:18px;cursor:pointer;transition:transform .2s,background .2s}
+.page-button:hover:not(:disabled){transform:scale(1.08);background:#3a5946}
+.page-button:disabled{opacity:.35;cursor:default}
+.page-indicator{display:flex;align-items:center;gap:7px;font-size:9px;color:#7d8980;letter-spacing:.5px}
+.page-indicator strong{font-size:12px;color:var(--ink)}
+.page-indicator i{width:18px;height:1px;background:#bfc8b9}
+@media(max-width:850px){body.deck-mode .topbar{height:76px}body.deck-mode main{height:calc(100svh - 76px)}body.deck-mode main>section.deck-active{padding:18px 18px 56px}body.deck-mode main>section.deck-active.hero{gap:20px;padding:18px 18px 54px}body.deck-mode .materials .diagram-frame{aspect-ratio:2.9}body.deck-mode .process-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body.deck-mode .process-step{min-height:95px;padding:9px}body.deck-mode .quiz-layout{grid-template-columns:145px minmax(0,1fr)}body.deck-mode .quiz-progress,body.deck-mode .quiz-card{padding:14px}body.deck-mode .rules-card{padding:12px}body.deck-mode .rules-list li p{font-size:7.5px}body.deck-mode .game-panel{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+@media(max-width:620px){body.deck-mode .topbar{height:64px}body.deck-mode main{height:calc(100svh - 64px)}body.deck-mode main>section.deck-active{padding:14px 14px 55px}body.deck-mode main>section.deck-active.hero{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:20px 19px 55px}body.deck-mode .hero h1{font-size:clamp(39px,10vw,52px);letter-spacing:-2.8px;margin:13px 0 10px}body.deck-mode .hero-intro{max-width:470px;font-size:11px;line-height:1.55;margin:0}body.deck-mode .hero-actions{margin-top:12px}body.deck-mode .hero-note{display:none}body.deck-mode .hero-visual{width:100%;max-width:370px;height:clamp(145px,25svh,200px);justify-self:center;padding:7px 0 5px 7px}.hero-image{height:100%}body.deck-mode .family-image{height:100%;width:100%;object-fit:cover}body.deck-mode .hero-sticker{width:57px;height:57px;font-size:7px;right:-9px;top:17px}body.deck-mode .image-caption{padding:6px 9px;bottom:-1px}body.deck-mode .caption-spark{width:26px;height:26px;font-size:14px}body.deck-mode .image-caption strong{font-size:9px}body.deck-mode .image-caption small{font-size:7px}body.deck-mode main>section.deck-active.intro-band{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:25px 20px 58px}body.deck-mode .intro-mark{font-size:68px}body.deck-mode .intro-band h2{font-size:23px;margin:8px 0 5px}body.deck-mode .intro-band p{font-size:10px;line-height:1.65}body.deck-mode .section-wrap{max-width:none}body.deck-mode .section-heading{gap:5px;margin-bottom:9px}body.deck-mode .section-heading h2{font-size:clamp(23px,7vw,30px);letter-spacing:-1px;margin:6px 0 3px}body.deck-mode .section-heading>div>p{font-size:9px}body.deck-mode .section-number{font-size:7px}body.deck-mode .objectives.deck-active{padding:18px 15px 55px}body.deck-mode .objective-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body.deck-mode .objective-card{padding:9px;min-height:0}body.deck-mode .objective-icon{width:27px;height:27px;font-size:15px}body.deck-mode .objective-card h3{font-size:10px;margin:8px 0 4px}body.deck-mode .objective-card p{font-size:7px;line-height:1.4}body.deck-mode .objective-card p.translation{font-size:7px;margin-top:3px}body.deck-mode .card-index{top:7px;right:7px;font-size:7px}body.deck-mode .materials.deck-active{padding:13px 12px 55px}body.deck-mode .material-card{padding:9px 10px}body.deck-mode .material-card h3{font-size:15px;margin-top:4px}body.deck-mode .english-sub{font-size:8px;margin-bottom:5px}body.deck-mode .material-symbol{width:25px;height:25px;font-size:15px}body.deck-mode .materials .diagram-frame{aspect-ratio:2.8}body.deck-mode .materials .organ-list{gap:0 10px;margin-top:4px}body.deck-mode .materials .organ-list>div{padding:3px 0}body.deck-mode .materials .organ-list strong{font-size:8px}body.deck-mode .materials .organ-list span{font-size:7px;line-height:1.25}body.deck-mode .process-card{padding:11px}body.deck-mode .process-heading h3{font-size:16px}body.deck-mode .process-heading>p{font-size:8px}body.deck-mode .process-step{min-height:90px;padding:7px}body.deck-mode .process-step>span{width:20px;height:20px;font-size:8px}body.deck-mode .process-step strong{font-size:9px;margin-top:5px}body.deck-mode .process-step p{font-size:7px;line-height:1.4;margin-top:3px}body.deck-mode .process-footnote{font-size:8px}body.deck-mode .quiz-section{padding:15px 0 55px}body.deck-mode .quiz-section>.section-wrap{padding:0 13px}body.deck-mode .quiz-layout{grid-template-columns:minmax(0,1fr);gap:6px}body.deck-mode .quiz-progress{min-height:0;padding:8px 12px}body.deck-mode .quiz-progress>span{font-size:7px}body.deck-mode .quiz-score{top:5px;right:12px}body.deck-mode .quiz-score strong{font-size:17px}body.deck-mode .quiz-card{padding:11px;min-height:0}body.deck-mode .quiz-card h3{font-size:14px;margin:7px 0 2px}body.deck-mode .question-translation{font-size:8px;margin-bottom:7px}body.deck-mode .answer-options{grid-template-columns:1fr 1fr;gap:5px}body.deck-mode .answer-option{min-height:30px;padding:4px 6px;font-size:8px;gap:5px}body.deck-mode .answer-option .option-letter{width:17px;height:17px;font-size:7px}body.deck-mode .quiz-feedback{min-height:14px;font-size:8px;margin-top:3px}body.deck-mode .next-button{margin-top:2px;padding:7px 10px;font-size:9px}body.deck-mode .group-section.deck-active{padding:17px 13px 55px}body.deck-mode .group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}body.deck-mode .group-card{padding:9px;min-height:0}body.deck-mode .group-card:nth-child(3){grid-column:1/-1}body.deck-mode .group-tag{font-size:7px}body.deck-mode .group-icon{font-size:28px;right:8px;top:4px}body.deck-mode .group-card h3{font-size:10px;margin:15px 0 4px;line-height:1.25}body.deck-mode .group-card p{font-size:7px;line-height:1.35}body.deck-mode .group-card p.translation{margin-top:3px}body.deck-mode .game-section{padding:12px 0 55px}body.deck-mode .game-section>.section-wrap{padding:0 12px}body.deck-mode .game-section .section-heading{margin-bottom:6px}body.deck-mode .rules-card{padding:8px 10px}body.deck-mode .rules-card h3{font-size:15px;margin:4px 0 5px}body.deck-mode .rules-list{column-gap:7px}body.deck-mode .rules-list li{padding:3px 0;gap:4px}body.deck-mode .rules-list li>span{font-size:6px}body.deck-mode .rules-list li p{font-size:6.5px;line-height:1.25}body.deck-mode .rules-list li small{font-size:6px;line-height:1.2;margin-top:1px}body.deck-mode .game-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"room" "timer" "score";gap:6px}body.deck-mode .team-room>summary{padding:7px 10px}body.deck-mode .team-room>summary small{font-size:6px}body.deck-mode .team-room>summary strong{font-size:11px}body.deck-mode .room-summary-icon{width:22px;height:22px}body.deck-mode .timer-card,body.deck-mode .scoreboard-card{padding:8px 10px}body.deck-mode .timer-display{font-size:29px;margin-top:0}body.deck-mode .timer-track{margin:3px 0 7px}body.deck-mode .timer-controls .button{padding:6px 8px;font-size:8px}body.deck-mode .scoreboard-title h3{font-size:11px;margin:2px 0 4px}body.deck-mode .scoreboard-title .material-label{font-size:7px}body.deck-mode .team-score-row{grid-template-columns:minmax(0,1fr) 32px auto;padding:5px 0;gap:4px}body.deck-mode .team-info strong{font-size:8px}body.deck-mode .team-info small{font-size:7px}body.deck-mode .team-points{font-size:14px}body.deck-mode .score-actions button{padding:4px 6px;font-size:7px}body.deck-mode .game-result{min-height:0;padding-top:4px;font-size:7px}body.deck-mode .reflection-section.deck-active{padding:20px 14px 55px}body.deck-mode .reflection-grid{grid-template-columns:1fr;gap:6px}body.deck-mode .reflection-choice{padding:9px}.page-controls{right:10px;bottom:8px;gap:6px;padding:4px 6px}.page-button{width:32px;height:32px;font-size:15px}.page-indicator{font-size:8px;gap:5px}}
+@media(max-width:380px){body.deck-mode .hero h1{font-size:38px}body.deck-mode .hero-visual{height:140px}body.deck-mode .organ-list{grid-template-columns:1fr 1fr}body.deck-mode .materials .organ-list span{font-size:6.5px}}
+@media(prefers-reduced-motion:reduce){.page-button{transition:none}body.deck-mode main>section.deck-active.page-entered{animation:none}}

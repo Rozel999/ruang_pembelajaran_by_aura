@@ -1,0 +1,36 @@
+/* Preserve the original two-column lesson design while locking navigation between slides. */
+body.deck-mode main{height:calc(100svh - 76px);overflow:hidden}
+body.deck-mode main>section.deck-active{display:block;height:100%;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#bdc9ae transparent;padding:0}
+body.deck-mode main>section.deck-active.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding:40px 22px 60px}
+body.deck-mode main>section.deck-active.intro-band{display:grid;align-content:center}
+body.deck-mode main>section.deck-active.closing{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 20px 58px}
+body.deck-mode .section-wrap{width:auto;height:auto;max-width:1144px;margin:0 auto;padding-left:20px;padding-right:20px}
+body.deck-mode .materials .material-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.deck-mode .materials .material-card{display:block;min-width:0;padding:22px}
+body.deck-mode .materials .material-card.deck-card-hidden{display:block}
+body.deck-mode .materials .diagram-frame{height:260px;aspect-ratio:auto;overflow:hidden}
+body.deck-mode .materials .diagram-frame .anatomy-image{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain;object-position:center;background:#fff}
+body.deck-mode .materials .organ-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:15px}
+body.deck-mode .materials .organ-list>div{padding:8px 0}
+body.deck-mode .materials .organ-list strong{font-size:10px}
+body.deck-mode .materials .organ-list span{font-size:9px;line-height:1.5}
+body.deck-mode .materials .science-note,body.deck-mode .materials .process-card{display:flex}
+body.deck-mode .materials .process-card{display:block;margin-top:20px;padding:24px}
+body.deck-mode main>section.deck-active.materials{padding-top:30px;padding-bottom:58px}
+body.deck-mode main>section.deck-active.objectives{padding-top:35px;padding-bottom:58px}
+body.deck-mode main>section.deck-active.game-section{padding-top:30px;padding-bottom:58px}
+body.deck-mode main>section.deck-active.group-section{padding-top:30px;padding-bottom:58px}
+body.deck-mode .game-section>.section-wrap{height:auto}
+body.deck-mode .game-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:15px}
+body.deck-mode .game-panel{position:relative;display:grid;grid-template-columns:1fr;grid-template-areas:none;gap:13px}
+body.deck-mode .game-panel>.team-room,body.deck-mode .game-panel>.timer-card,body.deck-mode .game-panel>.scoreboard-card{grid-area:auto}
+body.deck-mode .rules-card{padding:23px 25px}
+body.deck-mode .rules-card h3{font-size:23px;margin:13px 0 16px}
+body.deck-mode .rules-list li{padding:8px 0;gap:10px}
+body.deck-mode .rules-list li p{font-size:9px;line-height:1.55}
+body.deck-mode .rules-list li small{font-size:8px;line-height:1.5}
+body.deck-mode .score-instruction{font-size:8px}
+body.deck-mode .footer{display:none}
+@media(max-width:850px){body.deck-mode main{height:calc(100svh - 76px)}body.deck-mode main>section.deck-active.hero{gap:22px;padding:30px 18px 58px}body.deck-mode .materials .diagram-frame{height:220px}body.deck-mode .materials .material-card{padding:17px}body.deck-mode .materials .organ-list{gap:0 10px}body.deck-mode .game-layout{grid-template-columns:1fr 1fr;gap:10px}body.deck-mode .rules-card{padding:18px 15px}}
+@media(max-width:620px){body.deck-mode main{height:calc(100svh - 64px)}body.deck-mode main>section.deck-active.hero{grid-template-columns:1fr;gap:22px;padding:35px 22px 62px}body.deck-mode .hero-visual{width:100%;max-width:440px;justify-self:center}body.deck-mode .section-wrap{max-width:none}body.deck-mode .materials .material-grid{grid-template-columns:1fr;gap:12px}body.deck-mode .materials .diagram-frame{height:150px}body.deck-mode .materials .organ-list{grid-template-columns:repeat(2,minmax(0,1fr))}body.deck-mode main>section.deck-active.materials{padding-top:18px}body.deck-mode .game-layout{grid-template-columns:1fr;gap:12px}body.deck-mode .rules-list{grid-template-columns:1fr 1fr;column-gap:12px}body.deck-mode .group-grid{grid-template-columns:1fr}body.deck-mode .group-card{min-height:0}body.deck-mode .quiz-layout{grid-template-columns:1fr}body.deck-mode .reflection-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){body.deck-mode main>section.deck-active{scroll-behavior:auto}}

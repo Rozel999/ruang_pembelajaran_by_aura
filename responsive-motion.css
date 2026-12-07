@@ -1,0 +1,22 @@
+/* Additional responsive refinements and gentle, reduced-motion-aware animation. */
+@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-float{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes sparkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(12deg) scale(1.08)}}
+.hero-copy{animation:rise-in .75s both ease-out}
+.hero-visual{animation:rise-in .85s .12s both ease-out}
+.hero-sticker{animation:soft-float 4s 1s infinite ease-in-out}
+.caption-spark,.closing-star{animation:sparkle 4s infinite ease-in-out}
+.objective-card,.material-card,.group-card,.quiz-card,.rules-card,.timer-card,.scoreboard-card,.reflection-choice{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.objective-card:hover,.material-card:hover,.group-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px #24372a0c}
+.reflection-choice:hover{transform:translateY(-2px)}
+body.motion-ready .reveal-on-scroll{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+body.motion-ready .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+.section-heading h2{max-width:100%;text-wrap:balance}
+.diagram-frame{overflow:hidden}
+.diagram-frame img{transition:transform .45s ease}
+.material-card:hover .diagram-frame img{transform:scale(1.035)}
+@media(min-width:1200px){.hero{min-height:640px}.family-image{height:405px}.diagram-frame{height:245px}.section-wrap{max-width:1190px}.material-grid{gap:22px}.material-card{padding:26px}.objective-card,.group-card{padding:25px}}
+@media(max-width:850px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.hero h1{font-size:clamp(43px,7vw,60px);letter-spacing:-3px}.hero-visual{min-width:0}.hero-index{display:none}.material-card{min-width:0}.organ-list{column-gap:12px}.game-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.score-actions button{padding:7px 6px}}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr);gap:27px}.hero-copy{width:100%}.hero h1{font-size:clamp(43px,12vw,58px);letter-spacing:-3px}.hero-visual{width:100%;max-width:450px}.family-image{height:auto;aspect-ratio:1.5;object-fit:cover}.section-heading{min-width:0}.section-heading>div{min-width:0}.section-heading h2{font-size:clamp(26px,8vw,34px);overflow-wrap:anywhere}.section-number{font-size:8px}.objective-grid,.material-grid,.group-grid{grid-template-columns:minmax(0,1fr)}.material-card{padding:18px}.diagram-frame{height:auto;aspect-ratio:1.6;padding:10px}.diagram-frame img{width:100%;height:100%;object-fit:contain}.organ-list{grid-template-columns:1fr 1fr;gap:0 12px}.quiz-layout,.game-layout{grid-template-columns:minmax(0,1fr)}.quiz-card{min-width:0}.answer-option{min-width:0}.rules-list{grid-template-columns:minmax(0,1fr)}.rules-list li p{font-size:10px}.rules-list li small{font-size:9px}.scoreboard-title{gap:8px}.team-score-row{grid-template-columns:minmax(0,1fr) 36px auto;gap:5px}.team-info{gap:6px}.score-actions{gap:3px}.score-actions button{padding:7px 6px;font-size:8px}.reflection-choice{min-width:0}.closing h2{font-size:clamp(29px,9vw,37px)}.footer{row-gap:7px}.footer-brand{font-size:13px}}
+@media(max-width:360px){.topbar{padding:0 12px}.nav-cta{font-size:9px;padding:7px 8px}.hero{padding-left:17px;padding-right:17px}.hero-actions{gap:14px}.section-wrap{padding-left:15px;padding-right:15px}.section-heading{flex-wrap:wrap}.section-heading h2{font-size:27px}.section-number{margin-left:auto}.material-card{padding:14px}.organ-list{grid-template-columns:1fr}.timer-controls{flex-wrap:wrap}.team-score-row{grid-template-columns:minmax(0,1fr) 29px auto}.score-actions button{padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}body.motion-ready .reveal-on-scroll{opacity:1;transform:none}}
