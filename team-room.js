@@ -124,7 +124,9 @@
     const seconds = Math.max(0, data.time || 0);
     $('timer-display').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
     $('timer-progress').style.width = `${(seconds / 180) * 100}%`;
-    $('timer-start').innerHTML = data.running ? 'Jeda <span>Ⅱ</span>' : 'Lanjutkan <span>▶</span>';
+    $('timer-start').innerHTML = isGuest
+      ? data.running ? 'Jeda game <span>Ⅱ</span>' : 'Mulai bareng <span>▶</span>'
+      : data.running ? 'Jeda <span>Ⅱ</span>' : 'Lanjutkan <span>▶</span>';
     $('timer-start').disabled = Boolean(data.ended);
     $('game-result').textContent = data.result || '';
     document.body.classList.toggle('room-client', isGuest);
@@ -132,6 +134,13 @@
     document.body.classList.toggle('room-team-b', guestTeam === 'b');
     window.remoteArenaTimerRunning = Boolean(data.running);
     window.remoteArenaGameEnded = Boolean(data.ended);
+    const notice = $('arena-room-notice');
+    if (isGuest && notice) {
+      notice.hidden = false;
+      notice.textContent = data.running
+        ? `Kamu terhubung sebagai tamu Tim ${guestTeam.toUpperCase()}. Pilih jawaban pada kartu timmu; host mengatur waktu dan ronde.`
+        : `Kamu terhubung sebagai tamu Tim ${guestTeam.toUpperCase()}. Timer belum berjalan—tekan “Mulai bareng” untuk memulai di semua perangkat.`;
+    }
     window.receiveArenaState?.(data.quiz);
   }
   function updateConnectedCount() {
@@ -239,6 +248,8 @@
       connection.on('close', () => {
         peers.delete(connection);
         document.body.classList.remove('room-client', 'room-team-a', 'room-team-b');
+        const notice = $('arena-room-notice');
+        if (notice) { notice.hidden = false; notice.textContent = 'Koneksi ke host terputus. Buka ulang link undangan untuk bergabung kembali.'; }
         $('room-join').disabled = false;
         $('room-join').textContent = 'Gabung ke permainan';
         showStatus('Koneksi ditutup. Buka lagi link undangan untuk bergabung.');
@@ -262,8 +273,16 @@
 
   document.addEventListener('click', event => {
     if (!isGuest || !document.body.classList.contains('room-client')) return;
+    const gameControl = event.target.closest('[data-arena-team][data-arena-choice], #arena-next-round, .score-actions button, #score-reset, #timer-start, #timer-reset');
+    if (!gameControl) return;
     const channel = [...peers].find(connection => connection.open);
-    if (!channel) return;
+    if (!channel) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      showStatus('Koneksi ke host terputus. Buka ulang link undangan untuk bergabung kembali.');
+      const notice = $('arena-room-notice');
+      if (notice) { notice.hidden = false; notice.textContent = 'Koneksi terputus; game tidak bisa mengirim jawaban. Buka ulang link undangan.'; }
+      return;
+    }
     const arenaChoice = event.target.closest('[data-arena-team][data-arena-choice]');
     if (arenaChoice) {
       event.preventDefault(); event.stopImmediatePropagation();

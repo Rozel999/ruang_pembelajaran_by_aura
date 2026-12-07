@@ -16,6 +16,7 @@
       <div class="arena-hero-mark" aria-hidden="true">✳</div>
     </header>
     <div class="arena-progress-row"><div><span id="arena-round-label">RONDE 01</span><strong id="arena-round-caption">Lima ronde menuju kemenangan</strong></div><div class="arena-round-track" id="arena-round-track" aria-label="Progres ronde"></div><div class="arena-clock-mini"><span>WAKTU BERMAIN</span></div></div>
+    <div class="arena-room-notice" id="arena-room-notice" role="status" aria-live="polite" hidden></div>
     <div class="arena-workspace"><div class="arena-questions" id="arena-questions"></div><aside class="arena-sidebar" id="arena-sidebar"></aside></div>
     <div class="arena-round-actions"><p id="arena-round-feedback" aria-live="polite">Mulai timer untuk membuka jawaban.</p><button id="arena-next-round" class="button button-dark" type="button" hidden>Ronde berikutnya <span>→</span></button></div>
     <details class="arena-rules"><summary><span>Petunjuk permainan</span><small>Lihat aturan dan cara menentukan pemenang</small><b>＋</b></summary><div class="arena-rules-inner"></div></details>
@@ -79,7 +80,8 @@
     const stats = window.getTeamStats?.() || { a: { score: 0, rounds: 0 }, b: { score: 0, rounds: 0 } };
     arena.querySelector('#arena-round-label').textContent = game.over ? 'HASIL AKHIR' : `RONDE ${String(Math.min(game.round + 1, 5)).padStart(2, '0')}`;
     arena.querySelector('#arena-round-caption').textContent = game.over ? 'Permainan selesai' : 'Lima ronde menuju kemenangan';
-    arena.querySelector('#arena-live-label').textContent = game.over ? 'GAME SELESAI' : timerIsRunning() ? 'JAWAB SEKARANG' : 'SIAP BERMAIN';
+    const guestWaiting = document.body.classList.contains('room-client') && !timerIsRunning();
+    arena.querySelector('#arena-live-label').textContent = game.over ? 'GAME SELESAI' : guestWaiting ? 'MENUNGGU TIMER' : timerIsRunning() ? 'JAWAB SEKARANG' : 'SIAP BERMAIN';
     const pips = Array.from({ length: 5 }, (_, index) => `<span class="arena-round-pip ${index < game.round ? 'is-done' : ''} ${index === game.round && !game.over ? 'is-current' : ''}">${index + 1}</span>`).join('');
     progress.innerHTML = pips;
     questions.replaceChildren(makeQuestionCard('a'), makeQuestionCard('b'));
@@ -100,7 +102,7 @@
         feedback.textContent = game.correct[team] ? 'Tepat sekali! Tim mendapat 10 poin.' : `Jawaban benar: ${letter[questionSets[team][game.round].c]}. ${questionSets[team][game.round].o[questionSets[team][game.round].c]}.`;
       } else {
         buttons.forEach(button => { button.disabled = !timerIsRunning() || game.over || game.submitted[team] || game.pending[team] !== null; });
-        feedback.textContent = game.pending[team] !== null && !game.submitted[team] ? 'Mengirim jawaban ke host…' : game.submitted[team] ? 'Jawaban terkunci. Menunggu tim lawan…' : game.over ? 'Waktu habis.' : timerIsRunning() ? 'Pilih satu jawaban.' : 'Mulai timer untuk membuka pilihan.';
+        feedback.textContent = game.pending[team] !== null && !game.submitted[team] ? 'Mengirim jawaban ke host…' : game.submitted[team] ? 'Jawaban terkunci. Menunggu tim lawan…' : game.over ? 'Waktu habis.' : timerIsRunning() ? 'Pilih satu jawaban.' : document.body.classList.contains('room-client') ? 'Jawaban terbuka setelah timer host dimulai.' : 'Mulai timer untuk membuka pilihan.';
       }
     }
     const nextButton = arena.querySelector('#arena-next-round');

@@ -59,6 +59,8 @@
 .arena-choice.is-wrong .arena-choice-letter{background:#f3ddd4;color:#814e3d}
 .arena-answer-feedback{min-height:25px;margin:10px 0 0;color:#7d897f;font-size:8px;line-height:1.5}
 .arena-sidebar{display:grid;gap:10px;min-width:0}
+.arena-room-notice{margin:10px 0 0;padding:11px 14px;border:1px solid #dce7c8;border-radius:8px;background:#f0f5e7;color:#40583a;font-size:10px;line-height:1.55;font-weight:600}
+.arena-room-notice[hidden]{display:none}
 .arena-sidebar .team-room>summary{padding:12px 14px}
 .arena-sidebar .team-room>summary strong{font-size:13px}
 .arena-sidebar .timer-card,.arena-sidebar .scoreboard-card{padding:14px 16px;border-radius:9px}
