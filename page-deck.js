@@ -4,6 +4,15 @@
   const pages = [...main.querySelectorAll(':scope > section')];
   if (!pages.length) return;
 
+  pages.forEach(section => {
+    if (section.querySelector('.bio-backdrop')) return;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'bio-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.innerHTML = '<svg viewBox="0 0 160 420" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M42 12C134 65 26 112 118 166S26 266 118 318 42 365 42 408"/><path d="M118 12C26 65 134 112 42 166S134 266 42 318 118 365 118 408"/><path d="M55 40h50M45 82h70M46 124h68M55 166h50M45 208h70M46 250h68M55 292h50M45 334h70M50 376h60"/></g><g fill="currentColor"><circle cx="127" cy="75" r="7"/><circle cx="30" cy="226" r="9"/><circle cx="128" cy="345" r="6"/></g></svg><span class="bio-cell-orb"></span>';
+    section.prepend(backdrop);
+  });
+
   document.body.classList.add('deck-mode');
   const controls = document.createElement('nav');
   controls.className = 'page-controls';
