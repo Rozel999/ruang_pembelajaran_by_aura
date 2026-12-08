@@ -1,16 +1,6 @@
 (() => {
   const main = document.querySelector('main');
   if (!main) return;
-  const materialSection = main.querySelector('#materi');
-  const processCard = materialSection?.querySelector('.process-card');
-  if (materialSection && processCard && !main.querySelector('#proses')) {
-    const processPage = document.createElement('section');
-    processPage.id = 'proses';
-    processPage.className = 'process-page';
-    processPage.setAttribute('aria-label', 'Proses reproduksi manusia');
-    processPage.append(processCard);
-    materialSection.after(processPage);
-  }
   const pages = [...main.querySelectorAll(':scope > section')];
   if (!pages.length) return;
 

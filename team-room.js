@@ -6,35 +6,35 @@
   const panel = document.createElement('details');
   panel.className = 'team-room';
   panel.innerHTML = `
-    <summary><span><small>MAIN DARI HP ATAU LAPTOP</small><strong>Ruang tim lintas perangkat</strong></span><span class="room-summary-icon">＋</span></summary>
+    <summary><span><small>PLAY ON ANY DEVICE · MAIN DARI PERANGKAT APA PUN</small><strong>Team room · Ruang tim</strong></span><span class="room-summary-icon">＋</span></summary>
     <div class="room-content">
-      <p class="room-explainer">Host buat ruang sekali, lalu bagikan link tim lewat WhatsApp. Tamu tinggal membuka link dan menekan Gabung.</p>
-      <p class="room-status" id="room-status" aria-live="polite">Belum ada ruang. Buat ruang untuk mulai.</p>
+      <p class="room-explainer">The host creates a room and shares each team link. Guests open their link and tap Join.<br><span class="translation">Host membuat ruang dan membagikan tautan untuk tiap tim. Tamu membuka tautannya lalu menekan Gabung.</span></p>
+      <p class="room-status" id="room-status" aria-live="polite">No room yet. Create one to begin. · Belum ada ruang. Buat ruang untuk mulai.</p>
       <section class="room-host-card" aria-labelledby="room-host-title">
-        <div class="room-card-heading"><span class="room-role-icon">★</span><div><strong id="room-host-title">Jadi host</strong><small>Host mengatur timer dan ronde.</small></div></div>
-        <button class="button button-dark room-action" id="room-create" type="button">Buat ruang permainan</button>
+        <div class="room-card-heading"><span class="room-role-icon">★</span><div><strong id="room-host-title">Host the game · Jadi host</strong><small>Control the timer and rounds. · Atur timer dan ronde.</small></div></div>
+        <button class="button button-dark room-action" id="room-create" type="button">Create a game room · Buat ruang</button>
         <div id="room-host-invites" class="room-host-invites" hidden>
-          <div class="room-code-badge"><span>KODE RUANG</span><strong id="room-id-display"></strong></div>
-          <p class="room-share-hint">Pilih tim, lalu kirim link melalui WhatsApp atau aplikasi lain.</p>
+          <div class="room-code-badge"><span>ROOM CODE · KODE RUANG</span><strong id="room-id-display"></strong></div>
+          <p class="room-share-hint">Choose a team and share its link. · Pilih tim, lalu bagikan tautannya.</p>
           <div class="room-share-buttons">
-            <button type="button" class="room-share room-share-a" data-share-team="a">Bagikan link Tim A <span>↗</span></button>
-            <button type="button" class="room-share room-share-b" data-share-team="b">Bagikan link Tim B <span>↗</span></button>
+            <button type="button" class="room-share room-share-a" data-share-team="a">Share Team A link · Bagikan link Tim A <span>↗</span></button>
+            <button type="button" class="room-share room-share-b" data-share-team="b">Share Team B link · Bagikan link Tim B <span>↗</span></button>
           </div>
-          <p class="room-connected-count" id="room-connected-count">Belum ada tamu tersambung.</p>
+          <p class="room-connected-count" id="room-connected-count">No guests connected yet. · Belum ada tamu tersambung.</p>
         </div>
       </section>
       <section class="room-guest-card" aria-labelledby="room-guest-title">
-        <div class="room-card-heading"><span class="room-role-icon room-role-guest">↘</span><div><strong id="room-guest-title">Gabung sebagai tamu</strong><small>Buka link host, lalu masuk ke permainan.</small></div></div>
+        <div class="room-card-heading"><span class="room-role-icon room-role-guest">↘</span><div><strong id="room-guest-title">Join as a guest · Gabung sebagai tamu</strong><small>Open the host link, then join the game. · Buka link host untuk bergabung.</small></div></div>
         <div id="room-link-invite" class="room-link-invite" hidden></div>
         <div id="room-manual-join" class="room-manual-join">
-          <label for="room-id-input">Kode ruang host</label>
+          <label for="room-id-input">Host room code · Kode ruang host</label>
           <input id="room-id-input" class="room-id-input" type="text" maxlength="11" autocomplete="off" autocapitalize="characters" placeholder="Contoh: RB-7K2M9P4Q">
-          <label for="room-team-select">Pilih tim</label>
-          <select id="room-team-select" class="room-id-input"><option value="a">Tim A</option><option value="b">Tim B</option></select>
+          <label for="room-team-select">Choose a team · Pilih tim</label>
+          <select id="room-team-select" class="room-id-input"><option value="a">Team A · Tim A</option><option value="b">Team B · Tim B</option></select>
         </div>
-        <button class="button button-outline room-action" id="room-join" type="button">Gabung ke permainan</button>
+        <button class="button button-outline room-action" id="room-join" type="button">Join game · Gabung</button>
       </section>
-      <p class="room-footnote">Skor dan jawaban dikirim langsung antarperangkat. Server gratis hanya membantu membuka sambungan; tidak menyimpan skor atau akun. Host harus membiarkan halaman tetap terbuka.</p>
+      <p class="room-footnote">Scores and answers sync directly between devices. The free connection service does not store scores or accounts. Keep the host page open.<br><span class="translation">Skor dan jawaban tersinkron langsung antarperangkat. Layanan sambungan gratis tidak menyimpan skor atau akun. Halaman host harus tetap terbuka.</span></p>
     </div>`;
   gamePanel.prepend(panel);
 
@@ -44,7 +44,7 @@
   document.querySelector('.rules-card h3')?.insertAdjacentElement('afterend', flow);
   const scoringHint = document.createElement('p');
   scoringHint.className = 'score-instruction';
-  scoringHint.textContent = 'Setelah tim menjawab: pilih +10 bila benar, atau Lewati bila belum tepat. Satu klik mencatat satu ronde.';
+  scoringHint.textContent = 'After each answer, award +10 for correct answers or choose Skip. Each click records one round. · Setelah menjawab, pilih +10 jika benar atau Lewati. Satu klik mencatat satu ronde.';
   document.querySelector('.scoreboard-title')?.insertAdjacentElement('afterend', scoringHint);
 
   const status = $('room-status');

@@ -10,40 +10,40 @@
   const arena = document.createElement('div');
   arena.className = 'arena-shell';
   arena.innerHTML = `
+    <div class="arena-game-timer"></div>
     <header class="arena-hero">
-      <div class="arena-hero-copy"><span class="arena-overline"><i></i> QUIZ ESTAFET · LIVE ARENA</span><h3>Siap adu cepat?</h3><p>Dua tim, dua soal berbeda, satu ronde pada satu waktu. Diskusikan dulu, lalu kunci jawabanmu.</p></div>
+      <div class="arena-hero-copy"><span class="arena-overline"><i></i> TEAM QUIZ · KUIS TIM</span><h3>Ready for a quick challenge?</h3><p>Two teams, different questions, one round at a time. Discuss, then lock your answer.<br> Dua tim, soal berbeda, satu ronde setiap saat. Diskusikan, lalu kunci jawaban.</p></div>
       <div class="arena-hero-actions"><div class="arena-live-pill"><span class="live-dot"></span><span id="arena-live-label">SIAP BERMAIN</span></div><div class="arena-room-slot"></div></div>
       <div class="arena-hero-mark" aria-hidden="true">✳</div>
     </header>
-    <div class="arena-progress-row"><div><span id="arena-round-label">RONDE 01</span><strong id="arena-round-caption">Lima ronde menuju kemenangan</strong></div><div class="arena-round-track" id="arena-round-track" aria-label="Progres ronde"></div><div class="arena-clock-mini"><span>WAKTU BERMAIN</span></div></div>
+      <div class="arena-progress-row"><div><span id="arena-round-label">ROUND 01 · RONDE</span><strong id="arena-round-caption">Five rounds to victory · Lima ronde menuju kemenangan</strong></div><div class="arena-round-track" id="arena-round-track" aria-label="Round progress · Progres ronde"></div><div class="arena-clock-mini"><span>GAME TIME · WAKTU BERMAIN</span></div></div>
     <div class="arena-room-notice" id="arena-room-notice" role="status" aria-live="polite" hidden></div>
     <div class="arena-workspace"><div class="arena-questions" id="arena-questions"></div><aside class="arena-sidebar" id="arena-sidebar"></aside></div>
-    <div class="arena-round-actions"><p id="arena-round-feedback" aria-live="polite">Mulai timer untuk membuka jawaban.</p><button id="arena-next-round" class="button button-dark" type="button" hidden>Ronde berikutnya <span>→</span></button></div>
-    <details class="arena-rules"><summary><span>Petunjuk permainan</span><small>Lihat aturan dan cara menentukan pemenang</small><b>＋</b></summary><div class="arena-rules-inner"></div></details>
+    <div class="arena-round-actions"><p id="arena-round-feedback" aria-live="polite">Start the timer to unlock answers. · Mulai timer untuk membuka jawaban.</p><button id="arena-next-round" class="button button-dark" type="button" hidden>Next round · Ronde berikutnya <span>→</span></button></div>
     <div class="arena-celebration" id="arena-celebration" aria-live="polite" hidden></div>`;
 
   const sidebar = arena.querySelector('#arena-sidebar');
   if (room) arena.querySelector('.arena-room-slot').append(room);
-  const timerSlot = arena.querySelector('.arena-clock-mini');
+  const timerSlot = arena.querySelector('.arena-game-timer');
   if (timer) timerSlot.append(timer);
   if (scoreboard) sidebar.append(scoreboard);
-  arena.querySelector('.arena-rules-inner').append(rules);
   oldLayout.replaceWith(arena);
+  if (rules) arena.before(rules);
 
   const questionSets = {
     a: [
-      { q: 'Organ manakah yang menghasilkan sel sperma?', en: 'Which organ produces sperm cells?', o: ['Epididimis', 'Testis', 'Uretra', 'Vas deferens'], c: 1 },
-      { q: 'Di manakah sel sperma mengalami pematangan?', en: 'Where do sperm cells mature?', o: ['Testis', 'Skrotum', 'Epididimis', 'Kelenjar prostat'], c: 2 },
-      { q: 'Saluran apa yang membawa sperma dari epididimis menuju uretra?', en: 'Which duct carries sperm from the epididymis to the urethra?', o: ['Vas deferens', 'Uretra', 'Vesikula seminalis', 'Serviks'], c: 0 },
-      { q: 'Organ manakah yang menambahkan cairan pelindung ke dalam semen?', en: 'Which organ adds protective fluid to semen?', o: ['Skrotum', 'Kandung kemih', 'Kelenjar prostat', 'Penis'], c: 2 },
-      { q: 'Kantung yang melindungi testis dan membantu mengatur suhunya disebut…', en: 'The sac that protects the testes and helps regulate their temperature is the…', o: ['Uretra', 'Skrotum', 'Epididimis', 'Vas deferens'], c: 1 }
+      { q: 'Which organ produces sperm cells?', en: 'Organ manakah yang menghasilkan sel sperma?', o: [['Epididymis','Epididimis'], ['Testes','Testis'], ['Urethra','Uretra'], ['Vas deferens','Vas deferens']], c: 1 },
+      { q: 'Where do sperm cells mature?', en: 'Di manakah sel sperma mengalami pematangan?', o: [['Testes','Testis'], ['Scrotum','Skrotum'], ['Epididymis','Epididimis'], ['Prostate gland','Kelenjar prostat']], c: 2 },
+      { q: 'Which duct carries sperm from the epididymis to the urethra?', en: 'Saluran apa yang membawa sperma dari epididimis menuju uretra?', o: [['Vas deferens','Vas deferens'], ['Urethra','Uretra'], ['Seminal vesicle','Vesikula seminalis'], ['Cervix','Serviks']], c: 0 },
+      { q: 'Which organ adds fluid that helps protect sperm?', en: 'Organ manakah yang menambahkan cairan pelindung bagi sperma?', o: [['Scrotum','Skrotum'], ['Bladder','Kandung kemih'], ['Prostate gland','Kelenjar prostat'], ['Penis','Penis']], c: 2 },
+      { q: 'Which sac protects the testes and helps regulate their temperature?', en: 'Kantung apakah yang melindungi testis dan membantu mengatur suhunya?', o: [['Urethra','Uretra'], ['Scrotum','Skrotum'], ['Epididymis','Epididimis'], ['Vas deferens','Vas deferens']], c: 1 }
     ],
     b: [
-      { q: 'Organ manakah yang menghasilkan sel telur?', en: 'Which organ produces egg cells?', o: ['Uterus', 'Vagina', 'Ovarium', 'Serviks'], c: 2 },
-      { q: 'Di manakah pembuahan biasanya terjadi?', en: 'Where does fertilization usually occur?', o: ['Ovarium', 'Tuba falopi', 'Uterus', 'Vagina'], c: 1 },
-      { q: 'Apa fungsi utama uterus (rahim)?', en: 'What is the main function of the uterus?', o: ['Menghasilkan sperma', 'Mematangkan sel telur', 'Mendukung perkembangan embrio dan janin', 'Mengangkut sperma'], c: 2 },
-      { q: 'Serviks menghubungkan uterus dengan…', en: 'The cervix connects the uterus to the…', o: ['Ovarium', 'Tuba falopi', 'Vagina', 'Kandung kemih'], c: 2 },
-      { q: 'Saluran yang menghubungkan serviks dengan bagian luar tubuh adalah…', en: 'The canal connecting the cervix to the outside of the body is the…', o: ['Uretra', 'Vagina', 'Tuba falopi', 'Endometrium'], c: 1 }
+      { q: 'Which organ produces egg cells?', en: 'Organ manakah yang menghasilkan sel telur?', o: [['Uterus','Rahim'], ['Vagina','Vagina'], ['Ovary','Ovarium'], ['Cervix','Serviks']], c: 2 },
+      { q: 'Where does fertilization usually occur?', en: 'Di manakah pembuahan biasanya terjadi?', o: [['Ovary','Ovarium'], ['Fallopian tube','Tuba falopi'], ['Uterus','Rahim'], ['Vagina','Vagina']], c: 1 },
+      { q: 'What is the main function of the uterus?', en: 'Apa fungsi utama uterus (rahim)?', o: [['Produce sperm','Menghasilkan sperma'], ['Mature egg cells','Mematangkan sel telur'], ['Support embryo and fetal development','Mendukung perkembangan embrio dan janin'], ['Transport sperm','Mengangkut sperma']], c: 2 },
+      { q: 'The cervix connects the uterus to which structure?', en: 'Serviks menghubungkan uterus dengan bagian apa?', o: [['Ovary','Ovarium'], ['Fallopian tube','Tuba falopi'], ['Vagina','Vagina'], ['Bladder','Kandung kemih']], c: 2 },
+      { q: 'Which canal connects the cervix to the outside of the body?', en: 'Saluran apakah yang menghubungkan serviks dengan bagian luar tubuh?', o: [['Urethra','Uretra'], ['Vagina','Vagina'], ['Fallopian tube','Tuba falopi'], ['Endometrium','Endometrium']], c: 1 }
     ]
   };
   const letter = ['A', 'B', 'C', 'D'];
@@ -66,7 +66,7 @@
       button.type = 'button'; button.className = 'arena-choice';
       button.dataset.arenaTeam = team; button.dataset.arenaRound = String(game.round); button.dataset.arenaChoice = String(index);
       const letterSpan = document.createElement('span'); letterSpan.className = 'arena-choice-letter'; letterSpan.textContent = letter[index];
-      const label = document.createElement('span'); label.className = 'arena-choice-text'; label.textContent = text;
+      const label = document.createElement('span'); label.className = 'arena-choice-text'; label.innerHTML = `<strong>${text[0]}</strong><small>${text[1]}</small>`;
       button.append(letterSpan, label);
       button.addEventListener('click', () => acceptAnswer(team, game.round, index));
       options.append(button);
@@ -78,10 +78,10 @@
 
   function draw() {
     const stats = window.getTeamStats?.() || { a: { score: 0, rounds: 0 }, b: { score: 0, rounds: 0 } };
-    arena.querySelector('#arena-round-label').textContent = game.over ? 'HASIL AKHIR' : `RONDE ${String(Math.min(game.round + 1, 5)).padStart(2, '0')}`;
-    arena.querySelector('#arena-round-caption').textContent = game.over ? 'Permainan selesai' : 'Lima ronde menuju kemenangan';
+    arena.querySelector('#arena-round-label').textContent = game.over ? 'FINAL RESULT · HASIL AKHIR' : `ROUND ${String(Math.min(game.round + 1, 5)).padStart(2, '0')} · RONDE`;
+    arena.querySelector('#arena-round-caption').textContent = game.over ? 'Game complete · Permainan selesai' : 'Five rounds to victory · Lima ronde menuju kemenangan';
     const guestWaiting = document.body.classList.contains('room-client') && !timerIsRunning();
-    arena.querySelector('#arena-live-label').textContent = game.over ? 'GAME SELESAI' : guestWaiting ? 'MENUNGGU TIMER' : timerIsRunning() ? 'JAWAB SEKARANG' : 'SIAP BERMAIN';
+    arena.querySelector('#arena-live-label').textContent = game.over ? 'GAME OVER · SELESAI' : guestWaiting ? 'WAITING FOR HOST · MENUNGGU HOST' : timerIsRunning() ? 'ANSWER NOW · JAWAB' : 'READY · SIAP BERMAIN';
     const pips = Array.from({ length: 5 }, (_, index) => `<span class="arena-round-pip ${index < game.round ? 'is-done' : ''} ${index === game.round && !game.over ? 'is-current' : ''}">${index + 1}</span>`).join('');
     progress.innerHTML = pips;
     questions.replaceChildren(makeQuestionCard('a'), makeQuestionCard('b'));
@@ -89,25 +89,25 @@
       const status = arena.querySelector(`[data-status="${team}"]`);
       const feedback = arena.querySelector(`[data-feedback="${team}"]`);
       const buttons = [...arena.querySelectorAll(`[data-arena-team="${team}"]`)];
-      if (game.over) status.textContent = 'SELESAI';
-      else if (game.revealed) status.textContent = game.correct[team] ? 'BENAR · +10' : 'COBA LAGI';
-      else if (game.submitted[team] || game.pending[team] !== null) status.textContent = 'JAWABAN TERKUNCI';
-      else status.textContent = `${stats[team].score} POIN`;
+      if (game.over) status.textContent = 'DONE · SELESAI';
+      else if (game.revealed) status.textContent = game.correct[team] ? 'CORRECT · BENAR · +10' : 'TRY AGAIN · COBA LAGI';
+      else if (game.submitted[team] || game.pending[team] !== null) status.textContent = 'LOCKED · TERKUNCI';
+      else status.textContent = `${stats[team].score} PTS · POIN`;
       if (game.revealed) {
         buttons.forEach((button, index) => {
           button.disabled = true;
           if (index === questionSets[team][game.round].c) button.classList.add('is-correct');
           else if (index === game.answers[team]) button.classList.add('is-wrong');
         });
-        feedback.textContent = game.correct[team] ? 'Tepat sekali! Tim mendapat 10 poin.' : `Jawaban benar: ${letter[questionSets[team][game.round].c]}. ${questionSets[team][game.round].o[questionSets[team][game.round].c]}.`;
+          feedback.textContent = game.correct[team] ? 'Correct! Your team earns 10 points. · Tepat! Tim mendapat 10 poin.' : `Correct answer · Jawaban benar: ${letter[questionSets[team][game.round].c]}. ${questionSets[team][game.round].o[questionSets[team][game.round].c][0]} · ${questionSets[team][game.round].o[questionSets[team][game.round].c][1]}.`;
       } else {
         buttons.forEach(button => { button.disabled = !timerIsRunning() || game.over || game.submitted[team] || game.pending[team] !== null; });
-        feedback.textContent = game.pending[team] !== null && !game.submitted[team] ? 'Mengirim jawaban ke host…' : game.submitted[team] ? 'Jawaban terkunci. Menunggu tim lawan…' : game.over ? 'Waktu habis.' : timerIsRunning() ? 'Pilih satu jawaban.' : document.body.classList.contains('room-client') ? 'Jawaban terbuka setelah timer host dimulai.' : 'Mulai timer untuk membuka pilihan.';
+        feedback.textContent = game.pending[team] !== null && !game.submitted[team] ? 'Sending answer to host… · Mengirim jawaban ke host…' : game.submitted[team] ? 'Answer locked. Waiting for the other team… · Jawaban terkunci. Menunggu tim lawan…' : game.over ? 'Time is up. · Waktu habis.' : timerIsRunning() ? 'Choose one answer. · Pilih satu jawaban.' : document.body.classList.contains('room-client') ? 'Answers open when the host starts the timer. · Pilihan terbuka setelah host memulai timer.' : 'Start the timer to unlock choices. · Mulai timer untuk membuka pilihan.';
       }
     }
     const nextButton = arena.querySelector('#arena-next-round');
     nextButton.hidden = !game.revealed || game.over;
-    arena.querySelector('#arena-round-feedback').textContent = game.over ? winnerMessage(stats) : game.revealed ? 'Kedua jawaban sudah masuk. Siap lanjut?' : 'Kedua tim menjawab bersamaan. Jawaban dibuka setelah keduanya terkunci.';
+  arena.querySelector('#arena-round-feedback').textContent = game.over ? winnerMessage(stats) : game.revealed ? 'Both answers are in. Ready for the next round? · Kedua jawaban sudah masuk. Siap lanjut?' : 'Both teams answer at the same time. Answers reveal when both are locked. · Kedua tim menjawab bersamaan. Jawaban dibuka setelah keduanya terkunci.';
     const result = arena.querySelector('#arena-celebration');
     result.hidden = !game.over;
     result.textContent = game.over ? winnerMessage(stats) : '';
@@ -202,7 +202,7 @@
   };
   arena.querySelector('#arena-next-round').addEventListener('click', advanceRound);
   const resetButton = document.createElement('button');
-  resetButton.type = 'button'; resetButton.id = 'arena-reset'; resetButton.className = 'arena-reset'; resetButton.textContent = 'Mulai ulang permainan ↺';
+  resetButton.type = 'button'; resetButton.id = 'arena-reset'; resetButton.className = 'arena-reset'; resetButton.textContent = 'Restart game · Ulangi permainan ↺';
   scoreboard.append(resetButton);
   resetButton.addEventListener('click', () => document.getElementById('timer-reset').click());
   const oldScoreActions = scoreboard.querySelectorAll('.score-actions');
@@ -211,6 +211,5 @@
   if (oldReset) oldReset.hidden = true;
   const scoreboardHeading = scoreboard.querySelector('.scoreboard-title h3');
   if (scoreboardHeading) scoreboardHeading.textContent = 'Skor langsung';
-  arena.querySelector('.arena-rules').open = false;
   draw();
 })();
