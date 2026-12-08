@@ -31,7 +31,7 @@ document.querySelectorAll('.diagram-view-toggle').forEach(button => {
     const active = frame.classList.toggle('is-3d');
     button.setAttribute('aria-pressed', String(active));
     button.innerHTML = active
-      ? 'Return to flat view · Kembali <span aria-hidden="true">↺</span>'
-      : 'Explore in 3D · Jelajahi 3D <span aria-hidden="true">✦</span>';
+      ? '3D effect on · Efek 3D aktif <span aria-hidden="true">↺</span>'
+      : 'Tap for 3D · Ketuk untuk 3D <span aria-hidden="true">✦</span>';
   });
 });
