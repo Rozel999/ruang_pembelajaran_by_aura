@@ -1,4 +1,4 @@
-const quizQuestions = [
+const questionBank = [
   { topic: 'FEMALE SYSTEM · SISTEM PEREMPUAN', question: 'Where does fertilization usually occur?', english: 'Di manakah pembuahan biasanya terjadi?', options: [['Uterus','Rahim'], ['Ovary','Ovarium'], ['Fallopian tube','Tuba falopi'], ['Vagina','Vagina']], answer: 2, explain: 'Correct! Fertilization usually occurs in a fallopian tube. · Benar! Pembuahan biasanya terjadi di tuba falopi.' },
   { topic: 'MALE SYSTEM · SISTEM LAKI-LAKI', question: 'Where do sperm cells mature?', english: 'Di manakah sel sperma mengalami pematangan?', options: [['Testes','Testis'], ['Epididymis','Epididimis'], ['Urethra','Uretra'], ['Prostate gland','Kelenjar prostat']], answer: 1, explain: 'Correct! Sperm mature in the epididymis. · Benar! Sperma matang di epididimis.' },
   { topic: 'FEMALE SYSTEM · SISTEM PEREMPUAN', question: 'Why is the uterus important?', english: 'Mengapa uterus penting?', options: [['It produces egg cells','Menghasilkan sel telur'], ['It produces sperm cells','Menghasilkan sel sperma'], ['It transports egg cells','Mengangkut sel telur'], ['It supports embryo and fetal development','Mendukung perkembangan embrio dan janin']], answer: 3, explain: 'Correct! The uterus supports embryo and fetal development. · Benar! Uterus mendukung perkembangan embrio dan janin.' },
@@ -6,6 +6,15 @@ const quizQuestions = [
   { topic: 'FEMALE SYSTEM · SISTEM PEREMPUAN', question: 'Which organ produces egg cells?', english: 'Organ manakah yang menghasilkan sel telur?', options: [['Vagina','Vagina'], ['Ovary','Ovarium'], ['Uterus','Rahim'], ['Fallopian tube','Tuba falopi']], answer: 1, explain: 'Correct! The ovaries produce egg cells. · Benar! Ovarium menghasilkan sel telur.' },
   { topic: 'MALE SYSTEM · SISTEM LAKI-LAKI', question: 'Which structure transports sperm from the epididymis to the urethra?', english: 'Struktur apakah yang mengangkut sperma dari epididimis menuju uretra?', options: [['Prostate gland','Kelenjar prostat'], ['Vas deferens','Vas deferens'], ['Testes','Testis'], ['Scrotum','Skrotum']], answer: 1, explain: 'Correct! The vas deferens transports sperm. · Benar! Vas deferens mengangkut sperma.' }
 ];
+function shuffledQuestions() {
+  const shuffled = [...questionBank];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+let quizQuestions = shuffledQuestions();
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
@@ -58,7 +67,7 @@ byId('next-question').addEventListener('click', () => {
     byId('answer-options').replaceChildren(); byId('quiz-feedback').textContent = '';
     byId('next-question').textContent = 'Retry quiz / Ulangi kuis ↺';
     byId('next-question').disabled = false;
-    byId('next-question').onclick = () => { currentQuestion = 0; score = 0; byId('quiz-score').textContent = '0'; byId('next-question').onclick = null; renderQuestion(); };
+    byId('next-question').onclick = () => { currentQuestion = 0; score = 0; quizQuestions = shuffledQuestions(); byId('quiz-score').textContent = '0'; byId('next-question').onclick = null; renderQuestion(); };
   }
 });
 renderQuestion();
